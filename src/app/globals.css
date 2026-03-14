@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-saas-bg: oklch(0.12 0.02 250);
+  --font-jakarta: var(--font-jakarta);
+  --radius-luxury: 1rem;
+}
+
+:root {
+  --bg: #ffffff;
+  --bg-card: #f7f7f7;
+  --bg-card2: #f0f0f0;
+  --border: #e8e8e8;
+  --text: #0d0d0d;
+  --muted: #737373;
+  --lime: #bff549;
+  --lime-hover: #ceff60;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-geist-sans), "Inter", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Grid lines */
+.grid-line-v {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(0, 0, 0, 0.09);
+  pointer-events: none;
+  z-index: 9999;
+}
+.grid-line-h {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.09);
+  pointer-events: none;
+  z-index: 9999;
+}
