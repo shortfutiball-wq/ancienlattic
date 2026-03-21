@@ -13,14 +13,15 @@
 }
 
 :root {
-  --bg: #ffffff;
-  --bg-card: #f7f7f7;
-  --bg-card2: #f0f0f0;
-  --border: #e8e8e8;
-  --text: #0d0d0d;
-  --muted: #737373;
+  --bg: #F1E2CA;
+  --bg-card: #E8D4B4;
+  --bg-card2: #DFCAA4;
+  --border: #CEB898;
+  --text: #2C1F0E;
+  --muted: #7A6248;
   --lime: #bff549;
   --lime-hover: #ceff60;
+  --dark: #566246;
 }
 
 @layer base {

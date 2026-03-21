@@ -48,7 +48,7 @@ export function Pricing() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="flex-1 rounded-2xl border p-7 flex flex-col gap-5"
-            style={{ background: "white", borderColor: "var(--border)" }}
+            style={{ background: "var(--bg)", borderColor: "var(--border)" }}
           >
             <div>
               <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--muted)" }}>Sans nous</p>
@@ -72,7 +72,7 @@ export function Pricing() {
             transition={{ delay: 0.1 }}
             className="flex-1 rounded-2xl border p-7 flex flex-col gap-5"
             style={{
-              background: "white",
+              background: "var(--bg)",
               borderColor: "var(--lime)",
               boxShadow: "0 0 0 1px var(--lime), 0 8px 32px rgba(191,245,73,0.12)",
             }}

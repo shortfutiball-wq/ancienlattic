@@ -82,7 +82,7 @@ export function Hero() {
 
               <div
                 className="rounded-xl border p-4 mb-4"
-                style={{ background: "white", borderColor: "var(--border)" }}
+                style={{ background: "var(--bg)", borderColor: "var(--border)" }}
               >
                 <div className="flex items-start gap-3">
                   <div

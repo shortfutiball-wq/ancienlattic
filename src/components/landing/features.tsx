@@ -62,7 +62,7 @@ export function Features() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="md:col-span-2 rounded-2xl border p-6"
-            style={{ background: "white", borderColor: "var(--border)" }}
+            style={{ background: "var(--bg)", borderColor: "var(--border)" }}
           >
             <div className="flex items-center gap-2 mb-4">
               <div className="w-2 h-2 rounded-full bg-green-400" />
@@ -91,7 +91,7 @@ export function Features() {
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="rounded-2xl border p-6 flex flex-col items-center justify-center gap-4"
-            style={{ background: "white", borderColor: "var(--border)" }}
+            style={{ background: "var(--bg)", borderColor: "var(--border)" }}
           >
             <div className="w-16 h-16 rounded-2xl flex items-center justify-center font-black text-2xl shadow-md" style={{ background: "var(--lime)", color: "#0d0d0d" }}>
               L
