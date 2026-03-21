@@ -2,12 +2,26 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <nav
-      className="fixed top-0 left-0 right-0 z-50 border-b"
-      style={{ background: "rgba(255,255,255,0.85)", backdropFilter: "blur(16px)", borderColor: "var(--border)" }}
+      className="fixed top-0 left-0 right-0 z-50 border-b transition-shadow duration-200"
+      style={{
+        background: "rgba(255,255,255,0.92)",
+        backdropFilter: "blur(16px)",
+        borderColor: "var(--border)",
+        boxShadow: scrolled ? "0 1px 24px rgba(0,0,0,0.07)" : "none",
+      }}
     >
       <div className="max-w-6xl mx-auto px-10 h-16 flex items-center justify-between">
         {/* Logo */}
