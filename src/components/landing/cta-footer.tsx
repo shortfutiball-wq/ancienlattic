@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 export function CTAFooter() {
   return (
-    <div style={{ background: "#566246" }}>
+    <div style={{ background: "#0d0d0d" }}>
       {/* CTA */}
       <section id="contact" className="relative overflow-hidden px-10 pt-28 pb-20">
         {/* Decorative chevron pattern */}
