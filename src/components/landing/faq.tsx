@@ -5,14 +5,42 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Plus } from "lucide-react";
 
 const faqs = [
-  { q: "How much time will I actually save?", a: "Most users report saving 20+ hours per month. Voice input is naturally 3–5x faster than typing, and our AI formatting means you never have to clean up transcripts." },
-  { q: "Will this actually work for my workflow?", a: "Yes. It works across every app — browsers, native apps, terminals, everything. One global hotkey activates it anywhere." },
-  { q: "How long until I'm faster with voice than typing?", a: "Most people feel comfortable within the first hour. You'll be significantly faster within 1–2 days of regular use." },
-  { q: "How does SMMA agence help me write code?", a: "You can dictate comments, commit messages, documentation, and even code snippets. Works natively inside Cursor, VS Code, and any other editor." },
-  { q: "What makes SMMA agence different from other voice tools?", a: "Unlike built-in OS dictation, it works everywhere, formats text intelligently, supports custom dictionaries, and never sends data to third-party AI." },
-  { q: "Can I dictate in my own language?", a: "Yes — 100+ languages supported with high accuracy. You can also mix languages in the same session." },
-  { q: "Is my data private?", a: "Completely. Audio is processed on private servers and never shared. No third-party AI involved." },
-  { q: "Which operating systems are supported?", a: "macOS and Windows are fully supported. Linux support is in beta." },
+  {
+    q: "Combien de temps faut-il pour être premier sur Google ?",
+    a: "En général, les premiers résultats significatifs apparaissent entre 4 et 8 semaines selon votre secteur et votre ville. Pour les villes moyennes, on atteint le top 3 sous 60 jours. Pour les grandes métropoles très concurrentielles, comptez 3 à 4 mois.",
+  },
+  {
+    q: "J'ai déjà un site, pourquoi devrais-je en changer ?",
+    a: "Un site qui ne génère pas de demandes de devis est un site qui coûte de l'argent. Nous analysons votre site actuel gratuitement — si la structure, la vitesse ou le copywriting bloquent les conversions, on vous le dit clairement. La plupart des sites existants ne sont pas optimisés pour convertir.",
+  },
+  {
+    q: "C'est quoi concrètement l'automatisation pour mon entreprise ?",
+    a: "Concrètement : relance automatique des prospects qui n'ont pas rappelé, confirmation de RDV par SMS, rappel de devis à signer, demande d'avis Google après une intervention. Tout ce que vous faites manuellement et qui prend du temps, on l'automatise.",
+  },
+  {
+    q: "Est-ce que je suis engagé sur le long terme ?",
+    a: "Non. Aucun engagement minimum. Nous travaillons mois par mois avec nos clients. Notre modèle repose sur les résultats — si vous ne voyez pas de progression, vous êtes libre de partir. Dans les faits, la plupart de nos clients restent parce que ça fonctionne.",
+  },
+  {
+    q: "Dois-je m'occuper de la technique ou de la mise à jour ?",
+    a: "Absolument pas. On gère tout : hébergement, sécurité, mises à jour, modifications de contenu. Vous nous envoyez vos infos (nouvelles photos, changement d'horaires, nouvelle prestation) et on s'occupe du reste sous 24h.",
+  },
+  {
+    q: "Est-ce que ça marche pour un petit commerce local ?",
+    a: "C'est exactement pour ça qu'on est fait. Nos meilleurs résultats viennent de plombiers, restaurants, artisans, avocats et commerces de proximité. Plus votre zone géographique est ciblée, plus notre méthode est efficace.",
+  },
+  {
+    q: "Qu'est-ce qui est inclus dans l'offre de base ?",
+    a: "Site web haute conversion, optimisation SEO locale complète, fiche Google Business optimisée, et configuration de base de l'automatisation. On discute de votre projet lors de l'audit gratuit et on vous propose exactement ce dont vous avez besoin.",
+  },
+  {
+    q: "Comment l'automatisation me fait-elle gagner de l'argent ?",
+    a: "Un prospect qui ne reçoit pas de réponse sous 24h part chez un concurrent. L'automatisation vous garantit que chaque lead est relancé, chaque devis est suivi, chaque client satisfait est invité à laisser un avis. C'est du chiffre d'affaires récupéré sur des opportunités perdues.",
+  },
+  {
+    q: "Pourquoi choisir votre agence plutôt que de le faire moi-même ?",
+    a: "Vous pouvez apprendre le SEO, le web design et les automatisations — ça prend 12 à 18 mois. Pendant ce temps, vos concurrents sont déjà en ligne et captent vos clients. Nous, on livre en 2 à 4 semaines avec des méthodes éprouvées sur des dizaines de business locaux.",
+  },
 ];
 
 function FAQItem({ q, a }: { q: string; a: string }) {
@@ -62,19 +90,15 @@ export function FAQ() {
           className="text-4xl md:text-5xl font-black tracking-tight text-center"
           style={{ color: "var(--text)" }}
         >
-          Frequently asked questions
+          Questions fréquentes
         </motion.h2>
       </div>
-      {/* Full-width rule below title */}
       <div className="h-px" style={{ background: "rgba(0,0,0,0.09)" }} />
-      <div className="max-w-3xl mx-auto px-10 pt-0 pb-0">
-        <div>
-          {faqs.map((faq) => (
-            <FAQItem key={faq.q} {...faq} />
-          ))}
-        </div>
+      <div className="max-w-3xl mx-auto px-10">
+        {faqs.map((faq) => (
+          <FAQItem key={faq.q} {...faq} />
+        ))}
       </div>
-      {/* Full-width rule at bottom */}
       <div className="h-px" style={{ background: "rgba(0,0,0,0.09)" }} />
     </section>
   );

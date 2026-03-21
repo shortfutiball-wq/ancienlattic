@@ -4,13 +4,13 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "SMMA agence",
-  description: "SMMA agence — votre agence de marketing digital.",
+  title: "Lattic — Agence digitale pour commerces locaux",
+  description: "Lattic transforme votre présence en ligne en machine à générer des clients. Sites haute conversion, SEO local, automatisation business.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="fr" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

@@ -1,23 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Globe, Shield, MessageSquare } from "lucide-react";
+import { Globe, Search, Zap } from "lucide-react";
 
-const features = [
+const services = [
   {
     icon: Globe,
-    title: "Works everywhere you work",
-    description: "Gmail, Slack, Cursor, ChatGPT. One hotkey, any app. Consistent results everywhere.",
+    title: "Site Web Haute Conversion",
+    description: "Un site conçu pour transformer chaque visiteur en demande de devis. Design pro, rapide, optimisé mobile.",
   },
   {
-    icon: Shield,
-    title: "Private by design",
-    description: "Local storage. Private servers. Your data never touches third-party AI.",
+    icon: Search,
+    title: "Domination Google Locale",
+    description: "On vous place tout en haut des recherches dans votre secteur. Vos concurrents vous regarderont passer.",
   },
   {
-    icon: MessageSquare,
-    title: "Speak your native language",
-    description: "100+ languages supported. Add custom dictionaries and prompts.",
+    icon: Zap,
+    title: "Automatisation Business",
+    description: "Relances clients, gestion de RDV, suivis automatiques — on automatise vos tâches répétitives.",
   },
 ];
 
@@ -30,7 +30,7 @@ const CONTAINED_RULE = (
 
 export function Features() {
   return (
-    <section className="border-t" style={{ borderColor: "var(--border)", background: "var(--bg-card)" }}>
+    <section id="services" className="border-t" style={{ borderColor: "var(--border)", background: "var(--bg-card)" }}>
       {/* Header */}
       <div className="max-w-6xl mx-auto px-10 pt-28 pb-16">
         <motion.div
@@ -38,24 +38,23 @@ export function Features() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--muted)" }}>How it works</p>
+          <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--muted)" }}>Nos domaines d&apos;expertise</p>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <h2 className="text-5xl md:text-6xl font-black tracking-tight leading-tight" style={{ color: "var(--text)" }}>
-              Finish your work in
+              Tout ce qu&apos;il faut
               <br />
-              <span style={{ color: "#c8c8c8" }}>1/5th the time</span>
+              <span style={{ color: "#c8c8c8" }}>pour dominer localement</span>
             </h2>
             <p className="max-w-xs text-sm leading-relaxed lg:text-right" style={{ color: "var(--muted)" }}>
-              Press one key. Start talking. Your words appear as clean, professional text instantly.
+              Une approche complète : visibilité, conversion et automatisation.
             </p>
           </div>
         </motion.div>
       </div>
 
-      {/* Full-width rule below header */}
       {FULL_RULE}
 
-      {/* Bento grid */}
+      {/* Bento — service highlight */}
       <div className="max-w-6xl mx-auto px-10 pt-12 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <motion.div
@@ -66,29 +65,23 @@ export function Features() {
             style={{ background: "white", borderColor: "var(--border)" }}
           >
             <div className="flex items-center gap-2 mb-4">
-              <div className="w-2 h-2 rounded-full bg-red-400" />
-              <div className="w-2 h-2 rounded-full bg-yellow-400" />
               <div className="w-2 h-2 rounded-full bg-green-400" />
-              <div className="flex-1 h-6 rounded-md ml-2" style={{ background: "var(--bg-card)" }} />
+              <span className="text-xs font-mono" style={{ color: "var(--muted)" }}>google.com · recherche locale</span>
             </div>
-            <div className="space-y-3">
-              <div className="rounded-xl p-3 text-xs font-medium max-w-xs" style={{ background: "var(--bg-card)", color: "var(--muted)" }}>
-                &ldquo;Can you like like that for me when you get a chance maybe?&rdquo;
-              </div>
-              <div className="flex justify-end">
-                <div className="rounded-xl p-3 text-xs font-medium max-w-xs" style={{ background: "var(--lime)", color: "#0d0d0d" }}>
-                  &ldquo;Can you send me that file when you get a chance?&rdquo;
+            <div className="space-y-2">
+              {["Plombier Paris 15", "Avocat droit immobilier Lyon", "Restaurant gastronomique Marseille"].map((q, i) => (
+                <div
+                  key={q}
+                  className="flex items-center gap-3 rounded-xl px-4 py-3"
+                  style={{ background: i === 0 ? "var(--lime)" : "var(--bg-card)" }}
+                >
+                  <Search className="w-3.5 h-3.5 shrink-0" style={{ color: i === 0 ? "#0d0d0d" : "var(--muted)" }} />
+                  <span className="text-xs font-medium" style={{ color: i === 0 ? "#0d0d0d" : "var(--muted)" }}>{q}</span>
+                  {i === 0 && (
+                    <span className="ml-auto text-xs font-black" style={{ color: "#0d0d0d" }}>#1</span>
+                  )}
                 </div>
-              </div>
-            </div>
-            <div className="mt-4 flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: "var(--lime)" }}>
-                <span className="text-xs font-black">G</span>
-              </div>
-              <div className="flex-1 h-8 rounded-lg border flex items-center px-3" style={{ borderColor: "var(--border)" }}>
-                <span className="text-xs" style={{ color: "var(--muted)" }}>Recording…</span>
-                <div className="ml-auto w-2 h-2 rounded-full animate-pulse" style={{ background: "var(--lime)" }} />
-              </div>
+              ))}
             </div>
           </motion.div>
 
@@ -100,40 +93,39 @@ export function Features() {
             className="rounded-2xl border p-6 flex flex-col items-center justify-center gap-4"
             style={{ background: "white", borderColor: "var(--border)" }}
           >
-            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-black shadow-md" style={{ background: "var(--lime)", color: "#0d0d0d" }}>
-              G
+            <div className="w-16 h-16 rounded-2xl flex items-center justify-center font-black text-2xl shadow-md" style={{ background: "var(--lime)", color: "#0d0d0d" }}>
+              L
             </div>
             <div className="text-center">
-              <p className="font-bold text-sm" style={{ color: "var(--text)" }}>SMMA agence</p>
-              <p className="text-xs" style={{ color: "var(--muted)" }}>Voice dictation</p>
+              <p className="font-bold text-sm" style={{ color: "var(--text)" }}>Lattic</p>
+              <p className="text-xs" style={{ color: "var(--muted)" }}>Agence digitale locale</p>
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* CONTAINED rule above 3 feature columns */}
       {CONTAINED_RULE}
 
-      {/* 3 feature cards — column dividers only */}
+      {/* 3 service cards */}
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3">
-          {features.map((f, i) => (
+          {services.map((s, i) => (
             <motion.div
-              key={f.title}
+              key={s.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
               className="px-10 py-12"
               style={{
-                borderRight: i < features.length - 1 ? "1px solid rgba(0,0,0,0.09)" : "none",
+                borderRight: i < services.length - 1 ? "1px solid rgba(0,0,0,0.09)" : "none",
               }}
             >
               <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4" style={{ background: "var(--bg-card)" }}>
-                <f.icon className="w-5 h-5" style={{ color: "var(--muted)" }} />
+                <s.icon className="w-5 h-5" style={{ color: "var(--muted)" }} />
               </div>
-              <h3 className="font-bold text-sm mb-2" style={{ color: "var(--text)" }}>{f.title}</h3>
-              <p className="text-xs leading-relaxed" style={{ color: "var(--muted)" }}>{f.description}</p>
+              <h3 className="font-bold text-sm mb-2" style={{ color: "var(--text)" }}>{s.title}</h3>
+              <p className="text-xs leading-relaxed" style={{ color: "var(--muted)" }}>{s.description}</p>
             </motion.div>
           ))}
         </div>

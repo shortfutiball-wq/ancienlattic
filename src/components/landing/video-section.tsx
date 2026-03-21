@@ -1,49 +1,74 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+
+const projects = [
+  { name: "Restaurant", category: "Site web + SEO", color: "#f59e0b" },
+  { name: "Plombier", category: "Site web + Automatisation", color: "#3b82f6" },
+  { name: "Avocat", category: "SEO local + Ads", color: "#8b5cf6" },
+  { name: "Architecte", category: "Portfolio + SEO", color: "#10b981" },
+  { name: "Fast food", category: "Site web + Réseaux", color: "#ef4444" },
+];
 
 export function VideoSection() {
   return (
-    <section className="py-28 px-10">
-      <div className="max-w-4xl mx-auto">
+    <section id="work" className="py-28 px-10 border-t" style={{ borderColor: "var(--border)" }}>
+      <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
+          className="mb-16"
         >
-          <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--muted)" }}>Click to play</p>
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight" style={{ color: "var(--text)" }}>
-            See how it works
-            <br />
-            <span style={{ color: "#c0c0c0" }}>in 60 seconds</span>
-          </h2>
+          <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--muted)" }}>Portfolio</p>
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <h2 className="text-5xl md:text-6xl font-black tracking-tight leading-tight" style={{ color: "var(--text)" }}>
+              Nos récentes
+              <br />
+              <span style={{ color: "#c8c8c8" }}>collaborations</span>
+            </h2>
+            <p className="max-w-xs text-sm leading-relaxed lg:text-right" style={{ color: "var(--muted)" }}>
+              Chaque site est conçu de A à Z pour convertir les visiteurs en clients.
+            </p>
+          </div>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="relative rounded-2xl border overflow-hidden aspect-video group cursor-pointer shadow-lg"
-          style={{ borderColor: "var(--border)", background: "var(--bg-card)" }}
-        >
-          <div
-            className="absolute inset-0"
-            style={{ background: "linear-gradient(135deg, #f0f0f0 0%, #e8e8e8 100%)" }}
-          />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div
-              className="w-16 h-16 rounded-full flex items-center justify-center group-hover:scale-110 transition-all duration-200 shadow-md"
-              style={{ background: "var(--text)" }}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {projects.map((p, i) => (
+            <motion.div
+              key={p.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.07 }}
+              className="group relative aspect-[4/3] rounded-2xl border overflow-hidden cursor-pointer"
+              style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
-              <Play className="w-6 h-6 fill-white text-white ml-1" />
-            </div>
-          </div>
-          {/* Fake app screenshot overlay */}
-          <div className="absolute inset-x-12 inset-y-8 rounded-xl border opacity-30" style={{ borderColor: "var(--border)", background: "white" }} />
-        </motion.div>
+              {/* Gradient background */}
+              <div
+                className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity duration-300"
+                style={{ background: `radial-gradient(circle at 30% 40%, ${p.color}, transparent 70%)` }}
+              />
+              {/* Grid dots */}
+              <div className="absolute inset-0" style={{
+                backgroundImage: `radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1px)`,
+                backgroundSize: "20px 20px",
+              }} />
+              {/* Color accent top */}
+              <div
+                className="absolute top-0 left-0 right-0 h-1 rounded-t-2xl"
+                style={{ background: p.color }}
+              />
+              {/* Content */}
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <p className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: "var(--muted)" }}>
+                  {p.category}
+                </p>
+                <p className="font-black text-lg" style={{ color: "var(--text)" }}>{p.name}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

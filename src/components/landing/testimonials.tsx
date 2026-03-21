@@ -4,19 +4,22 @@ import { motion } from "framer-motion";
 
 const testimonials = [
   {
-    quote: "I respond to emails while walking my dog now. Sounds ridiculous but it genuinely changed how I work.",
-    name: "Jack Roberts",
-    role: "Designer, Frido UI",
+    quote: "Avant, entre mes devis, mes factures et mes clients qui appellent, je n'avais pas le temps de gérer mon image en ligne. Lattic s'est occupé de tout. Maintenant je reçois 3 à 4 demandes de devis qualifiées par semaine sans lever le petit doigt.",
+    name: "Karim B.",
+    role: "Plombier-chauffagiste",
+    result: "+4 000 € / mois",
   },
   {
-    quote: "Managing my coding work and developer communities meant constant typing. SMMA agence's speed gives me hours back every week.",
-    name: "James Moore",
-    role: "Senior Programmer",
+    quote: "Dans le bâtiment on est connus par le bouche-à-oreille, mais ça a ses limites. Depuis qu'on est premiers sur Google dans notre secteur, mon planning est plein deux mois à l'avance. Je regrette de ne pas l'avoir fait plus tôt.",
+    name: "Thierry M.",
+    role: "Chef d'entreprise BTP",
+    result: "Planning plein 2 mois",
   },
   {
-    quote: "Consistent voice input across every app instead of relying on spotty built-in features is exactly what I needed.",
-    name: "Dave Gleisher",
-    role: "Senior Instructor",
+    quote: "Le restaurant tournait bien mais les tables du midi étaient souvent vides. Lattic nous a refait le site et mis en place les automatisations de réservation. Résultat : 4 tables sur 5 sont réservées à l'avance le midi. +30% de CA.",
+    name: "Sofia R.",
+    role: "Restauratrice",
+    result: "+30% de CA",
   },
 ];
 
@@ -37,19 +40,18 @@ export function Testimonials() {
           viewport={{ once: true }}
           className="text-center"
         >
-          <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--muted)" }}>Real talk</p>
+          <p className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--muted)" }}>Témoignages clients</p>
           <h2 className="text-4xl md:text-5xl font-black tracking-tight" style={{ color: "var(--text)" }}>
-            Meet the people behind
+            Des résultats concrets,
             <br />
-            <span style={{ color: "#c0c0c0" }}>SMMA agence&apos;s magic</span>
+            <span style={{ color: "#c0c0c0" }}>pas des promesses</span>
           </h2>
         </motion.div>
       </div>
 
-      {/* CONTAINED rule above 3 testimonial columns */}
       {CONTAINED_RULE}
 
-      {/* 3 testimonials — column dividers, no boxes */}
+      {/* 3 testimonials */}
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3">
           {testimonials.map((t, i) => (
@@ -64,9 +66,18 @@ export function Testimonials() {
                 borderRight: i < testimonials.length - 1 ? "1px solid rgba(0,0,0,0.09)" : "none",
               }}
             >
+              {/* Result badge */}
+              <div
+                className="inline-flex self-start px-3 py-1 rounded-full text-xs font-black"
+                style={{ background: "var(--lime)", color: "#0d0d0d" }}
+              >
+                {t.result}
+              </div>
+
               <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--muted)" }}>
                 &ldquo;{t.quote}&rdquo;
               </p>
+
               <div className="flex items-center gap-3">
                 <div
                   className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-black shrink-0"
@@ -84,7 +95,6 @@ export function Testimonials() {
         </div>
       </div>
 
-      {/* Full-width rule at bottom */}
       <div className="h-px" style={{ background: "rgba(0,0,0,0.09)" }} />
       <div className="pb-16" />
     </section>
